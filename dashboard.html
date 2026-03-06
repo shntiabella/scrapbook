@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Bellaxy</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: #0b1220;
+}
+
+/* navbar */
+.navbar {
+  background: #020617;
+  border-bottom: 1px solid #111827;
+}
+
+/* header panel */
+.hero {
+  background: linear-gradient(135deg,#111827,#1f2937);
+  border-radius: 22px;
+  border: 1px solid #1f2937;
+}
+
+/* card menu */
+.menu-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 18px;
+  transition: .25s;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: #374151;
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.menu-icon {
+  font-size: 28px;
+}
+
+.menu-btn {
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body class="text-light">
+
+<nav class="navbar navbar-dark">
+  <div class="container">
+    <span class="navbar-brand fw-semibold">Bellaxy</span>
+    <button class="btn btn-outline-light btn-sm" onclick="logout()">
+      Logout
+    </button>
+  </div>
+</nav>
+
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="hero p-4 p-md-5 mb-5 text-center">
+    <h2 id="welcome" class="fw-bold mb-2"></h2>
+    <p class="text-secondary mb-0">
+      Pusat navigasi dunia Bellaxy
+    </p>
+  </div>
+
+  <!-- Menu -->
+  <div class="row g-4">
+
+    <div class="col-md-3">
+      <div class="menu-card p-4 h-100 text-center">
+        <div class="menu-icon mb-3">🎵</div>
+        <h5 class="mb-2">Planet Musik</h5>
+        <p class="text-secondary small">
+          Genre dan budaya musik bella
+        </p>
+        <a href="musik.html" class="btn btn-outline-light btn-sm menu-btn">
+          Buka
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="menu-card p-4 h-100 text-center">
+        <div class="menu-icon mb-3">🎮</div>
+        <h5 class="mb-2">Planet Game</h5>
+        <p class="text-secondary small">
+          Dunia permainan bella
+        </p>
+        <a href="game.html" class="btn btn-outline-light btn-sm menu-btn">
+          Buka
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="menu-card p-4 h-100 text-center">
+        <div class="menu-icon mb-3">📚</div>
+        <h5 class="mb-2">Planet Edukasi</h5>
+        <p class="text-secondary small">
+          Aplikasi kesayangan
+        </p>
+        <a href="belajar.html" class="btn btn-outline-light btn-sm menu-btn">
+          Buka
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="menu-card p-4 h-100 text-center">
+        <div class="menu-icon mb-3">🌌</div>
+        <h5 class="mb-2">Planet Mimpi</h5>
+        <p class="text-secondary small">
+          Harapan yang akan datang
+        </p>
+        <a href="mimpi.html" class="btn btn-outline-light btn-sm menu-btn">
+          Buka
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let nama = localStorage.getItem("namaUser");
+if(nama){
+  document.getElementById("welcome").innerHTML =
+  "Selamat datang, " + nama;
+}else{
+  window.location.href = "login.html";
+}
+
+function logout(){
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
